@@ -1,0 +1,400 @@
+{
+  "goal": {
+    "title": "Learn Python Programming",
+    "description": "I want to learn Python programming from scratch to be able to build web applications and automate tasks",
+    "deadline": null,
+    "topics": [
+      {
+        "name": "Python Basics & Syntax",
+        "priority": "high",
+        "estimated_hours": 8,
+        "resources": [
+          "Python.org Tutorial",
+          "Real Python"
+        ]
+      },
+      {
+        "name": "Data Types & Variables",
+        "priority": "high",
+        "estimated_hours": 6,
+        "resources": [
+          "W3Schools Python",
+          "Codecademy"
+        ]
+      },
+      {
+        "name": "Control Flow & Functions",
+        "priority": "high",
+        "estimated_hours": 10,
+        "resources": [
+          "Automate the Boring Stuff",
+          "Python Crash Course"
+        ]
+      },
+      {
+        "name": "Object-Oriented Programming",
+        "priority": "medium",
+        "estimated_hours": 12,
+        "resources": [
+          "Real Python OOP",
+          "Python.org Classes"
+        ]
+      },
+      {
+        "name": "Web Development with Flask/Django",
+        "priority": "medium",
+        "estimated_hours": 15,
+        "resources": [
+          "Flask Documentation",
+          "Django Tutorial"
+        ]
+      },
+      {
+        "name": "Working with APIs",
+        "priority": "medium",
+        "estimated_hours": 8,
+        "resources": [
+          "Requests Library Docs",
+          "API Tutorial"
+        ]
+      },
+      {
+        "name": "Testing & Debugging",
+        "priority": "low",
+        "estimated_hours": 6,
+        "resources": [
+          "Pytest Docs",
+          "Python Debugging Guide"
+        ]
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "day": "Monday",
+      "date": "2026-04-13",
+      "time_slot": "Morning",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-13",
+      "time_slot": "Evening",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-14",
+      "time_slot": "Morning",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-14",
+      "time_slot": "Evening",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-15",
+      "time_slot": "Morning",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-15",
+      "time_slot": "Evening",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-16",
+      "time_slot": "Morning",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-16",
+      "time_slot": "Evening",
+      "topic": "Python Basics & Syntax",
+      "duration": 60,
+      "activities": [
+        "Study Python Basics & Syntax concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-04-17",
+      "time_slot": "Evening",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-20",
+      "time_slot": "Morning",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-20",
+      "time_slot": "Evening",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-21",
+      "time_slot": "Morning",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-21",
+      "time_slot": "Evening",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-22",
+      "time_slot": "Morning",
+      "topic": "Data Types & Variables",
+      "duration": 60,
+      "activities": [
+        "Study Data Types & Variables concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-23",
+      "time_slot": "Morning",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-23",
+      "time_slot": "Evening",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-04-24",
+      "time_slot": "Morning",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-04-24",
+      "time_slot": "Evening",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-27",
+      "time_slot": "Morning",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-27",
+      "time_slot": "Evening",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-28",
+      "time_slot": "Morning",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-28",
+      "time_slot": "Evening",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-29",
+      "time_slot": "Morning",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-29",
+      "time_slot": "Evening",
+      "topic": "Control Flow & Functions",
+      "duration": 60,
+      "activities": [
+        "Study Control Flow & Functions concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-30",
+      "time_slot": "Evening",
+      "topic": "Object-Oriented Programming",
+      "duration": 60,
+      "activities": [
+        "Study Object-Oriented Programming concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-05-01",
+      "time_slot": "Morning",
+      "topic": "Object-Oriented Programming",
+      "duration": 60,
+      "activities": [
+        "Study Object-Oriented Programming concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-05-01",
+      "time_slot": "Evening",
+      "topic": "Object-Oriented Programming",
+      "duration": 60,
+      "activities": [
+        "Study Object-Oriented Programming concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    }
+  ],
+  "total_duration": 65,
+  "created_at": "2026-04-13T23:57:04.789238"
+}

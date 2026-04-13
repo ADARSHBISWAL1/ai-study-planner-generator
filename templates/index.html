@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Plan Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 2rem auto;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-section {
+            padding: 2rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .sample-goals {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .sample-goal-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .sample-goal-item:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .results-section {
+            display: none;
+            padding: 2rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .priority-badge {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .priority-medium {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: 0.3rem;
+        }
+
+        .time-chip {
+            background: var(--light-color);
+            border-radius: 20px;
+            padding: 0.25rem 0.75rem;
+            margin: 0.25rem;
+            display: inline-block;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-chip:hover, .time-chip.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                margin: 1rem;
+            }
+            
+            .form-section, .results-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="hero-section">
+            <div class="hero-header">
+                <h1 class="mb-3">
+                    <i class="fas fa-robot me-3"></i>
+                    AI Study Plan Generator
+                </h1>
+                <p class="lead mb-0">Create personalized study plans powered by artificial intelligence</p>
+            </div>
+
+            <div class="form-section">
+                <form id="studyPlanForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="goalTitle" class="form-label">
+                                <i class="fas fa-target me-2"></i>Study Goal Title
+                            </label>
+                            <input type="text" class="form-control" id="goalTitle" required 
+                                   placeholder="e.g., Learn Python Programming">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="knowledgeLevel" class="form-label">
+                                <i class="fas fa-graduation-cap me-2"></i>Knowledge Level
+                            </label>
+                            <select class="form-select" id="knowledgeLevel">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="goalDescription" class="form-label">
+                            <i class="fas fa-align-left me-2"></i>Goal Description
+                        </label>
+                        <textarea class="form-control" id="goalDescription" rows="3" required
+                                  placeholder="Describe what you want to achieve in detail..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="hoursPerDay" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Hours per Day
+                            </label>
+                            <input type="number" class="form-control" id="hoursPerDay" 
+                                   min="1" max="8" value="2" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="daysPerWeek" class="form-label">
+                                <i class="fas fa-calendar-week me-2"></i>Days per Week
+                            </label>
+                            <input type="number" class="form-control" id="daysPerWeek" 
+                                   min="1" max="7" value="5" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="deadline" class="form-label">
+                                <i class="fas fa-calendar-alt me-2"></i>Deadline (Optional)
+                            </label>
+                            <input type="date" class="form-control" id="deadline">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-time me-2"></i>Preferred Study Times
+                        </label>
+                        <div class="time-chips">
+                            <span class="time-chip" data-time="Morning">
+                                <i class="fas fa-sun me-1"></i>Morning
+                            </span>
+                            <span class="time-chip" data-time="Afternoon">
+                                <i class="fas fa-cloud-sun me-1"></i>Afternoon
+                            </span>
+                            <span class="time-chip selected" data-time="Evening">
+                                <i class="fas fa-moon me-1"></i>Evening
+                            </span>
+                            <span class="time-chip" data-time="Night">
+                                <i class="fas fa-star me-1"></i>Night
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="sample-goals">
+                        <h6 class="mb-3">
+                            <i class="fas fa-lightbulb me-2"></i>Sample Goals (Click to use)
+                        </h6>
+                        <div id="sampleGoalsList">
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic me-2"></i>Generate Study Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Generating...</span>
+                </div>
+                <h4 class="mt-3">Creating your personalized study plan...</h4>
+                <p class="text-muted">This may take a few moments</p>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <div class="text-center mb-4">
+                    <h3>
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Your Study Plan is Ready!
+                    </h3>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalHours">0</div>
+                            <div>Total Hours</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalTopics">0</div>
+                            <div>Topics</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalSessions">0</div>
+                            <div>Sessions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalWeeks">4</div>
+                            <div>Weeks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="mb-3">
+                            <i class="fas fa-book me-2"></i>Study Topics
+                        </h4>
+                        <div id="topicsList"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="mb-3">
+                            <i class="fas fa-calendar-alt me-2"></i>Study Schedule
+                        </h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Topic</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-success" id="downloadBtn">
+                        <i class="fas fa-download me-2"></i>Download Plan
+                    </button>
+                    <button class="btn btn-primary ms-2" id="newPlanBtn">
+                        <i class="fas fa-plus me-2"></i>Create New Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentPlan = null;
+        let selectedTimes = ['Evening'];
+
+        // Initialize time chips
+        document.querySelectorAll('.time-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                const time = this.dataset.time;
+                if (selectedTimes.includes(time)) {
+                    selectedTimes = selectedTimes.filter(t => t !== time);
+                } else {
+                    selectedTimes.push(time);
+                }
+            });
+        });
+
+        // Load sample goals
+        async function loadSampleGoals() {
+            try {
+                const response = await fetch('/api/sample_goals');
+                const goals = await response.json();
+                
+                const container = document.getElementById('sampleGoalsList');
+                container.innerHTML = goals.map(goal => `
+                    <div class="sample-goal-item" onclick="useSampleGoal('${goal.title}', '${goal.description}')">
+                        <h6 class="mb-1">${goal.title}</h6>
+                        <small class="text-muted">${goal.description}</small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading sample goals:', error);
+            }
+        }
+
+        function useSampleGoal(title, description) {
+            document.getElementById('goalTitle').value = title;
+            document.getElementById('goalDescription').value = description;
+        }
+
+        // Form submission
+        document.getElementById('studyPlanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                goal_title: document.getElementById('goalTitle').value,
+                goal_description: document.getElementById('goalDescription').value,
+                knowledge_level: document.getElementById('knowledgeLevel').value,
+                hours_per_day: document.getElementById('hoursPerDay').value,
+                days_per_week: document.getElementById('daysPerWeek').value,
+                deadline: document.getElementById('deadline').value,
+                preferred_times: selectedTimes
+            };
+
+            // Show loading
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/generate_plan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentPlan = result.plan;
+                    displayResults(result.plan, result.filename);
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error generating study plan: ' + error.message);
+            } finally {
+                document.getElementById('loadingSpinner').style.display = 'none';
+            }
+        });
+
+        function displayResults(plan, filename) {
+            // Update stats
+            document.getElementById('totalHours').textContent = plan.total_duration;
+            document.getElementById('totalTopics').textContent = plan.goal.topics.length;
+            document.getElementById('totalSessions').textContent = plan.sessions.length;
+
+            // Display topics
+            const topicsHtml = plan.goal.topics.map(topic => `
+                <div class="topic-card">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">${topic.name}</h6>
+                        <span class="priority-badge priority-${topic.priority}">${topic.priority.toUpperCase()}</span>
+                    </div>
+                    <div class="text-muted small mb-2">
+                        <i class="fas fa-clock me-1"></i>${topic.estimated_hours} hours
+                    </div>
+                    <div class="small">
+                        <strong>Resources:</strong> ${topic.resources.join(', ')}
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('topicsList').innerHTML = topicsHtml;
+
+            // Display schedule (first 10 sessions)
+            const scheduleHtml = plan.sessions.slice(0, 10).map(session => `
+                <tr>
+                    <td>${session.date}</td>
+                    <td>${session.time_slot}</td>
+                    <td>${session.topic}</td>
+                    <td>${session.duration} min</td>
+                </tr>
+            `).join('');
+            document.getElementById('scheduleTable').innerHTML = scheduleHtml;
+
+            // Set download button
+            document.getElementById('downloadBtn').onclick = () => {
+                window.location.href = `/download_plan/${filename}`;
+            };
+
+            // Show results
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+
+        // New plan button
+        document.getElementById('newPlanBtn').addEventListener('click', function() {
+            document.getElementById('studyPlanForm').reset();
+            document.getElementById('resultsSection').style.display = 'none';
+            selectedTimes = ['Evening'];
+            document.querySelectorAll('.time-chip').forEach(chip => {
+                chip.classList.remove('selected');
+            });
+            document.querySelector('[data-time="Evening"]').classList.add('selected');
+        });
+
+        // Load sample goals on page load
+        loadSampleGoals();
+    </script>
+</body>
+</html>
