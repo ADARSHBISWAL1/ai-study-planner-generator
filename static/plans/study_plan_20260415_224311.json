@@ -1,0 +1,196 @@
+{
+  "goal": {
+    "title": "css",
+    "description": "i wanna learn it in 5 days \n",
+    "deadline": "2026-04-23",
+    "topics": [
+      {
+        "name": "Fundamentals",
+        "priority": "high",
+        "estimated_hours": 10,
+        "resources": [
+          "Online Course",
+          "Textbook"
+        ]
+      },
+      {
+        "name": "Practical Application",
+        "priority": "medium",
+        "estimated_hours": 15,
+        "resources": [
+          "Practice Projects",
+          "Workshop"
+        ]
+      },
+      {
+        "name": "Advanced Topics",
+        "priority": "low",
+        "estimated_hours": 8,
+        "resources": [
+          "Advanced Course",
+          "Specialized Books"
+        ]
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "day": "Wednesday",
+      "date": "2026-04-15",
+      "time_slot": "Evening",
+      "topic": "Fundamentals",
+      "duration": 120,
+      "activities": [
+        "Study Fundamentals concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-16",
+      "time_slot": "Evening",
+      "topic": "Fundamentals",
+      "duration": 120,
+      "activities": [
+        "Study Fundamentals concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-04-17",
+      "time_slot": "Evening",
+      "topic": "Fundamentals",
+      "duration": 120,
+      "activities": [
+        "Study Fundamentals concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-20",
+      "time_slot": "Evening",
+      "topic": "Fundamentals",
+      "duration": 120,
+      "activities": [
+        "Study Fundamentals concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-21",
+      "time_slot": "Evening",
+      "topic": "Fundamentals",
+      "duration": 120,
+      "activities": [
+        "Study Fundamentals concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-23",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-04-24",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-04-27",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "date": "2026-04-28",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "date": "2026-04-29",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "date": "2026-04-30",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Friday",
+      "date": "2026-05-01",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 120,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    },
+    {
+      "day": "Monday",
+      "date": "2026-05-04",
+      "time_slot": "Evening",
+      "topic": "Practical Application",
+      "duration": 60,
+      "activities": [
+        "Study Practical Application concepts",
+        "Practice exercises",
+        "Review notes"
+      ]
+    }
+  ],
+  "total_duration": 33,
+  "created_at": "2026-04-15T22:43:11.378784"
+}
